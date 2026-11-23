@@ -1394,8 +1394,14 @@ function countTo(element, target) {
   );
 
   targets.forEach((el, i) => {
+    // Already on screen at load: show it right away, no fade.
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add("revealed");
+      return;
+    }
+
     el.classList.add("reveal");
-    el.style.setProperty("--reveal-delay", (i % 3) * 120 + "ms");
+    el.style.setProperty("--reveal-delay", (i % 3) * 50 + "ms");
     observer.observe(el);
   });
 })();
@@ -1453,7 +1459,7 @@ function revealOnScroll(card, item) {
 
   shownCards.add(key);
   card.classList.add("reveal");
-  card.dataset.delay = String((revealBatch++ % 4) * 90);
+  card.dataset.delay = String((revealBatch++ % 4) * 40);
   cardObserver.observe(card);
 }
 
